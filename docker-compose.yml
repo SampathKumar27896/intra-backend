@@ -1,0 +1,30 @@
+
+services:
+  intra-backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    container_name: intra-backend
+
+    ports:
+      - "3002:3000"
+
+    env_file:
+      - .env
+
+    volumes:
+      - .:/app
+      - intra-backend-node-modules:/app/node_modules
+
+    networks:
+      - centauri-network
+
+    restart: unless-stopped
+
+networks:
+  centauri-network:
+    external: true
+
+volumes:
+  intra-backend-node-modules:
